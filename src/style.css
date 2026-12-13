@@ -1156,3 +1156,7 @@ input[type=time],input[type=date],input[type=datetime-local]{-webkit-appearance:
 .plan-start{display:grid;gap:.6rem;margin-top:.8rem}.plan-days{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.3rem}.plan-days li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.25rem 0;border-bottom:1px solid var(--border)}.plan-days select{min-height:34px}
 .plan-card{border:1px solid var(--border);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0}.plan-card p{margin:.2rem 0 .5rem}.plan-who{border:0;padding:0;margin:0;display:grid;gap:.4rem}.plan-handed code{word-break:break-all;font-size:.75rem}
 .plan-who label.check{display:flex;flex-direction:row;align-items:center;gap:.5rem;font-weight:400}.plan-who input[type=radio]{width:1.15rem;height:1.15rem;min-height:0;margin:0;flex:none;padding:0}.plan-who legend{font-weight:700;margin-bottom:.2rem}.callout.plan-handed{display:block}
+/* Customise (Personalise.jsx): the bar's shortcuts and Home's widgets wobble like the lists of our
+   own; Reorder sits above each list, and the green line keeps to the gap between the rows. */
+.menu-order-tools{display:flex;justify-content:flex-end;margin:.2rem 0 -.2rem}
+.menu-order.wobble-list>li.drop-before:before{top:calc(-.2rem - 2.5px)}.menu-order.wobble-list>li.drop-after:after{bottom:calc(-.2rem - 2.5px)}

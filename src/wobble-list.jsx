@@ -22,7 +22,7 @@ export function useListWobble({ids,full=ids,save,editing:shared,setEditing:setSh
  const [own,setOwn]=useState(false);
  const editing=shared??own,setEditing=setShared||setOwn;
  const place=(id,before)=>{const next=placeBefore(ids,id,before);if(next.join()!==ids.join())save(mergeVisible(full,next).filter(id=>!String(id).startsWith('pending-')));};
- const {handlers,rowClass,key}=useDragOrder(ids,place);
+ const {handlers,rowClass,key,grip}=useDragOrder(ids,place);
  const press=useRef(null),eat=useRef(false);
  const cancel=()=>{clearTimeout(press.current?.timer);press.current=null;};
  useEffect(()=>{
@@ -58,9 +58,10 @@ export function useListWobble({ids,full=ids,save,editing:shared,setEditing:setSh
    if(eat.current||(editing&&e.target.closest?.('[data-drag-id]'))){eat.current=false;e.preventDefault();e.stopPropagation();}
   }
  };
- const row=id=>editing&&!off?{'data-drag-id':id,tabIndex:0,'aria-roledescription':'movable row',className:rowClass(id),onKeyDown:e=>key(e,id),...handlers(id)}:{'data-drag-id':id,className:''};
+ const row=id=>editing&&!off?{'data-drag-id':id,tabIndex:0,'aria-roledescription':'movable row',className:rowClass(id),onKeyDown:e=>key(e,id),...handlers(id)}:{'data-drag-id':id,className:rowClass(id)};
  const toggle=ids.length>1&&!off?<button type="button" data-wobble-tool className={`list-reorder${editing?' on':''}`} aria-pressed={editing} onClick={()=>setEditing(!editing)}><ArrowUpDown size={15}/>{editing?'Done':'Reorder'}</button>:null;
  const bar=editing&&!off?<div className="wobble-done" role="status"><small>Drag a row to the line where it should go. Tap outside the list to finish.</small></div>:null;
- return {editing,setEditing,listProps,row,toggle,bar};
+ // grip is a handle that drags at once, wobbling or not, for a list that also keeps one (Customise).
+ return {editing,setEditing,listProps,row,toggle,bar,grip};
 }
 export {inOrder,listOrder} from './drag-list.js';
