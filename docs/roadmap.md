@@ -149,6 +149,14 @@ Nineteen PRs merged on 29 September (#211–#261, this session's share). Four th
 - [x] The suggested bump: three katakana puzzles solved in a row put one line on a parent's day in brief offering his next reading step; Move it up goes through `childLevels`, Not yet is remembered on that phone (`src/level-nudge.js`). Built for #291.
 - [ ] On a phone: a boy's link with each dial, the Settings section in dark mode, and that moving a dial reaches his phone on the next refresh.
 
+## Carried over from the daily thank-you pop-ups session — logged 21 December 2026
+
+Five PRs merged on 20–21 September (#40–#46): explanations on phrases, katakana and menu words; sounding out with mouths and a picture per phrase for Nate; origami with computed diagrams (fox face, paper hat, paper cup, samurai helmet, three paper planes). Three things were left open when that session was parked.
+
+- [ ] **Origami crane.** Parked by Damien ("leave crane for now, we can add later"). The current fold engine reflects a flat polygon about a crease, so it cannot make a squash fold (the preliminary base) or a reverse fold (the crane's neck and head), and a crane built on it would show false diagrams. Needs a different engine: model the sheet as a crease pattern of facets with a rigid transform each, composed along the crease path from a reference facet, with an explicit layer order. Estimated at 200–300 lines plus an authored crease pattern per base, and about a session's work. It would also give the frog, the lily and other bases. No crane debris is left in the code.
+- [ ] **Sound test.** On the iPad with the silent switch off, record a phrase; then play it on the iPhone with the switch on silent. This settles whether the recorded phrase sound plays through the silent switch. Do it once a deploy has landed (see the Vercel item above).
+- [ ] **Home Screen icons.** Add the app to the Home Screen on all four phones. This also clears the stale service worker.
+
 ## Backlog — logged 27 September 2026, to pick up later
 
 | Item | When | What it needs first |
